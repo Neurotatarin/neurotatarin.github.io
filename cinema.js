@@ -20,7 +20,8 @@
   const scenes = chapters.map((chapter, i) => {
     const stage = chapter.querySelector('.film-stage');
     const canvas = chapter.querySelector('.scene-fx');
-    return {chapter, i, stage, canvas, ctx: canvas?.getContext('2d'),
+    const machineCanvas = document.createElement('canvas'); machineCanvas.className='machine-fx';machineCanvas.setAttribute('aria-hidden','true');stage.insertBefore(machineCanvas,stage.querySelector('.scene-shade'));
+    return {chapter, i, stage, canvas, machineCanvas, machineCtx:machineCanvas.getContext('2d'), ctx: canvas?.getContext('2d'),
       world: chapter.querySelector('.world'), copy: chapter.querySelector('.film-copy'),
       img: chapter.querySelector('.plate'), p: 0, target: 0, visible: false,
       w: 0, h: 0, zoom: 1, tx: 0, ty: 0, objectX: .5, objectY: .5,
@@ -121,8 +122,8 @@
     scenes.forEach(s => {
       const r = s.chapter.getBoundingClientRect();
       s.visible = r.top < h && r.bottom > 0;
-      if(s.canvas&&s.ctx){const cw=s.visible?Math.max(1,Math.round(s.w*s.dpr)):1,ch=s.visible?Math.max(1,Math.round(s.h*s.dpr)):1;
-        if(s.canvas.width!==cw||s.canvas.height!==ch){s.canvas.width=cw;s.canvas.height=ch;s.ctx.setTransform(s.dpr,0,0,s.dpr,0,0);}}
+      for(const [canvas,ctx] of [[s.canvas,s.ctx],[s.machineCanvas,s.machineCtx]]){if(!canvas||!ctx)continue;const cw=s.visible?Math.max(1,Math.round(s.w*s.dpr)):1,ch=s.visible?Math.max(1,Math.round(s.h*s.dpr)):1;
+        if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;ctx.setTransform(s.dpr,0,0,s.dpr,0,0);}}
       s.target = reduced ? 1 : clamp(-r.top / Math.max(1, s.chapter.offsetHeight - s.h));
       if (r.top <= h * .5 && r.bottom > h * .5) active = s.i;
     });
@@ -162,7 +163,7 @@
       const q=fract(t+j/count), fade=Math.sin(q*Math.PI), size=origin.scale*scale*(.3+q*1.1);
       const x=origin.x+origin.scale*(q*drift+Math.sin(q*6+j)*.005);
       const y=origin.y-origin.scale*q*scale*1.8;
-      c.globalAlpha=fade*.20*strength;c.drawImage(mist,x-size/2,y-size/2,size,size);
+      c.globalAlpha=fade*.35*strength;c.drawImage(mist,x-size/2,y-size/2,size,size);
     }c.restore();
   }
   // Use the actual illustration's metal detail, with a feathered edge, to keep its drawing style.
@@ -228,7 +229,7 @@
       paper(c,q.x+Math.sin(flutter*.7)*6*depth,q.y+idle,size,mix([-.46,.17,.52][lane],-.16,e)+Math.sin(e*Math.PI*1.4+i)*.23,alpha,i,flutter,depth);
     }
     // Continuous output slips make the machine alive after the scroll choreography has ended.
-    if(p>.72&&!reduced){const q=fract(t*.055);const a=Math.sin(q*Math.PI)*clamp((p-.72)*5)*.55;
+    if(!reduced){const q=fract(t*.055);const a=Math.sin(q*Math.PI)*.42;
       const start=coords(s,.780,.360),end=coords(s,.72,.78);
       paper(c,mix(start.x,end.x,q)+Math.sin(q*Math.PI)*35,mix(start.y,end.y,q),mobile?44:64,.1+Math.sin(q*TAU)*.2,a,4,t*.8,0.2);}
   }
@@ -236,10 +237,10 @@
   function drawEngine(s) {
     const c=s.ctx,p=s.p,t=clock*.001;
     c.save();c.globalAlpha=.35+.65*p;
-    rotor(s,.607,.479,.023,.046,.00015);
+
     const points=[[.245,.417],[.248,.365],[.540,.357],[.552,.472],[.583,.486]].map(([x,y])=>coords(s,x,y));
     c.globalCompositeOperation='screen';c.lineCap='round';c.lineWidth=1;c.strokeStyle='#ffce7333';c.beginPath();points.forEach((q,i)=>i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y));c.stroke();
-    for(let i=0;i<6;i++){const q=fract(t*.065+i/6+p*.6);const a=polyPoint(points,q);glow(c,a.x,a.y,12,.20+.20*p);}
+    for(let i=0;i<6;i++){const q=fract(t*.065+i/6);const a=polyPoint(points,q);glow(c,a.x,a.y,12,.20+.20*p);}
     [[.248,.552],[.175,.829],[.198,.818],[.220,.801]].forEach(([x,y],i)=>{
       const q=coords(s,x,y), pulse=.16+.1*Math.sin(t*1.4+i*.8);glow(c,q.x,q.y,q.scale*.034,pulse*(.45+.55*p));});
     const banks=[[.622,.764,.064,.207,11,9],[.694,.759,.045,.180,10,6],[.770,.706,.027,.110,8,5]];
@@ -251,19 +252,6 @@
   }
   function drawOptics(s) {
     const c=s.ctx,p=s.p,t=clock*.001,center=coords(s,.311,.438),R=center.scale*.218;
-    const opening=smooth(clamp((p-.035)/.77)), r=R*(.045+.955*opening);
-    c.save();c.translate(center.x,center.y);c.rotate((1-p)*.25);
-    for(let j=0;j<8&&opening<.999;j++){
-      const a=j*Math.PI/4,b=(j+1)*Math.PI/4;
-      c.save();c.beginPath();c.arc(0,0,R,a,b);c.lineTo(Math.cos(b+.28)*r,Math.sin(b+.28)*r);c.arc(0,0,r,b+.28,a+.28,true);c.closePath();c.clip();
-      const g=c.createLinearGradient(Math.cos(a)*R,Math.sin(a)*R,Math.cos(b)*r,Math.sin(b)*r);
-      g.addColorStop(0,'#202a31');g.addColorStop(.22,'#697078');g.addColorStop(.34,'#acada4');g.addColorStop(.44,'#4b555a');g.addColorStop(.78,'#19252c');g.addColorStop(1,'#ad9769');c.fillStyle=g;c.fillRect(-R,-R,R*2,R*2);
-      c.strokeStyle='#f6e5be16';c.lineWidth=.5;for(let k=0;k<17;k++){c.beginPath();c.arc(0,0,R*(.25+k*.045),a-.15,b+.3);c.stroke();}
-      c.restore();c.strokeStyle='#d0b98955';c.lineWidth=.65;c.beginPath();c.arc(0,0,R,a,b);c.lineTo(Math.cos(b+.28)*r,Math.sin(b+.28)*r);c.stroke();
-    }c.restore();
-    // A soft repeating inspection reflection traverses the real lens, without changing its geometry.
-    if(!reduced){const q=fract(t*.075+p*.52), y=center.y-R+R*2*q;c.save();c.beginPath();c.arc(center.x,center.y,Math.max(r*.98,1),0,TAU);c.clip();
-      const g=c.createLinearGradient(0,y-65,0,y+8);g.addColorStop(0,'#a3d2e400');g.addColorStop(.8,'#b3e7f024');g.addColorStop(.98,'#e6f7f575');g.addColorStop(1,'#a3d2e400');c.fillStyle=g;c.fillRect(center.x-R,y-65,R*2,73);c.restore();}
     const source=coords(s,.681,.415);c.save();c.globalCompositeOperation='screen';glow(c,source.x,source.y,source.scale*.045,.16+.06*Math.sin(t*1.1));
     c.strokeStyle=`rgba(255,205,100,${.10+.06*Math.sin(t*1.4)})`;c.lineWidth=2;c.beginPath();c.moveTo(coords(s,.729,.416).x,coords(s,.729,.416).y);c.lineTo(s.w,coords(s,1,.416).y);c.stroke();c.restore();
     const q=coords(s,.04,.325);glow(c,q.x,q.y,q.scale*.06,.11+.045*Math.sin(t*1.6));
@@ -279,7 +267,7 @@
     const second=[[.691,.369],[.708,.337],[.757,.329],[.823,.320]].map(([x,y])=>coords(s,x,y));
     const trainPoint=q=>q<.72?bezier(first,q/.72):bezier(second,(q-.72)/.28);
     // A single train passes every 21 seconds; the pause is intentional, not constant traffic.
-    const journey=fract(t/21+p*.31)*1.28;
+    const journey=fract(t/21)*1.28;
     for(let i=0;i<7;i++) {const q=journey-i*.012;if(q<=0||q>=1)continue;const a=trainPoint(q),b=trainPoint(Math.min(1,q+.003));const scale=mix(1.05,.38,q)*(s.w<700?1:1.25);
       c.save();c.translate(a.x,a.y);c.rotate(Math.atan2(b.y-a.y,b.x-a.x));c.scale(scale,scale);c.fillStyle='#09212b';c.fillRect(-9,-4,18,8);c.fillStyle='#e9bc70';c.fillRect(-7,-3,3,3);c.fillRect(-2,-3,3,3);c.fillRect(3,-3,3,3);c.strokeStyle='#dac08d88';c.lineWidth=.6;c.beginPath();c.moveTo(-9,-4);c.lineTo(9,-4);c.stroke();if(i===0){glow(c,8,0,18,.36);}c.restore();
     }
@@ -308,13 +296,13 @@
       if(s.i===1){if(s.blueprint)s.blueprint.style.clipPath=`inset(0 0 0 ${clamp(p*1.3)*100}%)`;if(s.light){s.light.style.left=`${clamp(p*1.3)*100}%`;s.light.style.opacity=p>.02&&p<.77?.6:0;}s.steps.forEach((e,i)=>{const on=p>(i+1)*.22;if(e.__cinemaOn!==on){e.classList.toggle('active',on);e.__cinemaOn=on;}});}
       if(s.i===2){s.checks.forEach((item,i)=>{const pass=p>(i+1)*.26;if(item.passed!==pass){item.el.classList.toggle('passed',pass);if(item.mark)item.mark.textContent=pass?'✓':'·';item.passed=pass;}});}
       storyFocus(s);
-      if(s.ctx){s.ctx.clearRect(0,0,s.w,s.h);[drawAtelier,drawEngine,drawOptics,drawCity][s.i](s);}
+      if(s.ctx){s.ctx.clearRect(0,0,s.w,s.h);s.machineCtx?.clearRect(0,0,s.w,s.h);[drawAtelier,drawEngine,drawOptics,drawCity][s.i](s);window.WorkshopAtmosphere?.draw(s,clock*.001,coords);}
     });
     if(progressBar)progressBar.style.transform=`scaleX(${(active+scenes[active].p)/4})`;
     if((!paused&&!reduced&&scenes.some(s=>s.visible))||settling)raf=requestAnimationFrame(render);
   }
   function wake(){if(!raf&&!document.hidden){last=0;raf=requestAnimationFrame(render);}}
-  function motion(){body.classList.toggle('paused',paused);body.classList.toggle('reduced',reduced);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Включить фоновое движение':'Приостановить фоновое движение');toggle.textContent=paused?'Движение':'Пауза';resize();}
+  function motion(){if(paused)scenes.forEach(s=>s.p=s.target);body.classList.toggle('paused',paused);body.classList.toggle('reduced',reduced);toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'Включить фоновое движение':'Приостановить фоновое движение');toggle.textContent=paused?'Движение':'Пауза';resize();}
   toggle.addEventListener('click',()=>{if(reduced){reduced=false;paused=false;body.classList.add('motion-opt-in');}else paused=!paused;motion();});
   const motionPreferenceChanged=e=>{reduced=e.matches;paused=reduced;body.classList.remove('motion-opt-in');motion();};
   if(media.addEventListener)media.addEventListener('change',motionPreferenceChanged);
@@ -324,6 +312,7 @@
   addEventListener('hashchange',()=>{if(location.hash)reveal(location.hash);});
   if(location.hash){const el=reveal(location.hash);if(el)requestAnimationFrame(()=>el.scrollIntoView());}
   scenes.forEach(s=>s.img.addEventListener('load',()=>{s.sprites.clear();resize();}));
+  addEventListener('workshop-arms-ready',wake);
   addEventListener('resize',resize,{passive:true});addEventListener('scroll',measure,{passive:true});
   // Browsers can restore a saved scroll position after deferred scripts have run.
   // Re-read geometry after that restoration, including back/forward cache returns.
@@ -336,5 +325,5 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)measure();});
   const textObserver = new IntersectionObserver(entries => { entries.forEach(({target, isIntersecting}) => { if(isIntersecting && !reduced && !paused) { target.classList.add('text-arrived'); textObserver.unobserve(target); } }); }, {threshold: .4});
   document.querySelectorAll('.cinema-after h2, .cinema-after h3').forEach(el => textObserver.observe(el));
-  motion();window.__cinemaInfo=()=>({active,progress:scenes.map(s=>+s.p.toFixed(3)),reduced,paused,chapters:scenes.length,ambientClock:Math.round(clock),version:'typography-1'});
+  motion();window.__cinemaInfo=()=>({active,progress:scenes.map(s=>+s.p.toFixed(3)),reduced,paused,chapters:scenes.length,ambientClock:Math.round(clock),version:'ambient-1',mechanisms:!!window.WorkshopAtmosphere,arms:window.WorkshopArms?.status?.()||false,canvasPixels:scenes.map(s=>s.canvas.width*s.canvas.height+s.machineCanvas.width*s.machineCanvas.height)});
 })();
