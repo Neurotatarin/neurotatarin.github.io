@@ -24,6 +24,19 @@
 @media(max-width:850px){.video-case{grid-template-columns:1fr;gap:24px}.video-cases .case-copy h2{font-size:clamp(32px,6vw,46px)}.video-cases .case-copy p:not(.case-kicker){max-width:65ch}}
 @media(max-width:480px){.video-cases{padding:24px 0 36px}.video-cases .case-heading{align-items:flex-start;flex-direction:column;gap:10px}.video-case{padding:22px 0}.case-play-label{font-size:14px;padding:12px 16px}.video-cases .case-copy p:not(.case-kicker){font-size:15px}}
 @media(prefers-reduced-motion:reduce){.case-play-label{transition:none}}
+</style><style>
+.website-preview{display:block;overflow:hidden;border:1px solid #9ab4c240;border-radius:5px;background:#0a1c2a;transition:border-color .2s}
+.website-preview:hover{border-color:#ffcd73}
+.website-address{display:flex;align-items:center;gap:16px;padding:12px 14px;color:#b9cbd5;font:11px/1.4 monospace}
+.website-address>span:first-child{color:#6f8797;font-size:8px;letter-spacing:3px}
+.website-address>span:last-child{margin-left:auto;color:#ffcd73}
+.website-capture{display:block;aspect-ratio:1348/653;overflow:hidden;position:relative;background:#fff}
+.website-capture img{display:block;width:100%;height:auto}
+.website-caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+.website-caption>span{font:11px/1.5 monospace;color:#8da4b4}
+.case-live-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#8cd7b1;box-shadow:0 0 10px #8cd7b130}
+@media(max-width:480px){.website-address{font-size:9px;gap:8px;padding:10px}.website-address>span:first-child{letter-spacing:1px}.website-caption{gap:4px}.website-caption>span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.website-preview{transition:none}}
 </style></head><body class="cinema-page"><a class="skip" href="#main">К содержанию</a>
 <header class="cinema-header"><a class="studio-brand" href="#atelier">Ночная мастерская</a><nav aria-label="Навигация"><a href="#works">Работы</a><a href="https://neurotatarin.github.io/delta-counterparty-demo/portfolio/">Первый вариант</a><a href="https://t.me/lenar_ai" target="_blank" rel="noopener noreferrer">Обсудить идею</a></nav></header>
 <main id="main">
@@ -52,6 +65,23 @@
 <section class="video-cases" id="works" aria-labelledby="works-title">
   <div class="case-heading"><p id="works-title">ПРОЕКТЫ В ДЕЙСТВИИ</p><a href="#projects">Все проекты и опыт ↓</a></div>
 
+
+  <article class="video-case website-case" id="case-veha" aria-labelledby="veha-title">
+    <div class="video-case-media">
+      <a class="website-preview" href="https://veha.online/groznenskaya" target="_blank" rel="noopener noreferrer" aria-label="Открыть действующий лендинг магазина Веха">
+        <span class="website-address"><span aria-hidden="true">● ● ●</span> veha.online/groznenskaya <span aria-hidden="true">↗</span></span>
+        <span class="website-capture"><img src="./assets/veha-groznenskaya.jpg" width="1348" height="653" loading="lazy" decoding="async" alt="Скриншот лендинга Вехи: запчасти для легковых и грузовых автомобилей, адрес магазина и кнопки подбора"></span>
+      </a>
+      <div class="website-caption"><a class="case-source" href="https://veha.online/groznenskaya" target="_blank" rel="noopener noreferrer">Посмотреть работающий сайт ↗</a><span>Скриншот 07.12.2026</span></div>
+    </div>
+    <div class="case-copy">
+      <p class="case-kicker"><span class="case-live-dot" aria-hidden="true"></span> САЙТ ДЛЯ БИЗНЕСА · В РАБОТЕ</p>
+      <h2 id="veha-title">Лендинг магазина<br><em>"Веха".</em></h2>
+      <p>Сайт магазина запчастей на Грозненской, 38 в Самаре. Помогает посмотреть ассортимент, узнать о предложениях и обратиться за подбором детали.</p>
+      <p><strong>Моя работа:</strong> разработал и запустил лендинг с товарными разделами, акциями, формой заявки и контактами магазина.</p>
+      <p class="case-era">Действующий проект. По ссылке можно открыть сайт и посмотреть его в работе.</p>
+    </div>
+  </article>
   <article class="video-case" id="case-etalon" aria-labelledby="etalon-title">
     <div class="video-case-media">
       <div class="case-player" id="etalon-player">
