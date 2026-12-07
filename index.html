@@ -5,7 +5,7 @@
 .video-cases .case-heading p{margin:0;color:#adbfca;font:12px/1.5 monospace;letter-spacing:.12em}
 .video-cases .case-heading a,.video-cases .case-source{color:#c6d6df;font:14px/1.5 Arial,sans-serif;text-underline-offset:5px}
 .video-case{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;border-top:1px solid #71839140;border-bottom:1px solid #71839140;padding:32px 0}
-.video-case-media{min-width:0}
+.video-case + .video-case{border-top:0}.video-case{scroll-margin-top:32px}.video-case-media{min-width:0}.video-cases .case-copy p.case-era{font-size:13px;line-height:1.6;color:#9eb2bf;border-left:2px solid #ffcd734d;padding-left:14px;margin-top:20px}
 .case-player{position:relative;aspect-ratio:16/9;background:#020a11;overflow:hidden;border:1px solid #ffca6540;border-radius:4px}
 .case-player iframe{display:block;width:100%;height:100%;border:0;position:absolute;inset:0}
 .case-launch{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#071722;background:#0b2230}
@@ -49,12 +49,31 @@
 <div class="chapter-caption"><span>Попробуйте демо или обсудим вашу задачу</span><a href="https://t.me/lenar_ai" target="_blank" rel="noopener noreferrer">Написать Ленару</a></div>
 </div></section>
 <div class="cinema-after">
-<section class="video-cases" id="works" aria-labelledby="rameev-title">
-  <div class="case-heading"><p>ПРОЕКТЫ В ДЕЙСТВИИ</p><a href="#projects">Все проекты и опыт ↓</a></div>
-  <article class="video-case" id="case-rameev">
+<section class="video-cases" id="works" aria-labelledby="works-title">
+  <div class="case-heading"><p id="works-title">ПРОЕКТЫ В ДЕЙСТВИИ</p><a href="#projects">Все проекты и опыт ↓</a></div>
+
+  <article class="video-case" id="case-etalon" aria-labelledby="etalon-title">
+    <div class="video-case-media">
+      <div class="case-player" id="etalon-player">
+        <a class="case-launch" href="https://rutube.ru/video/131a6b61470fefd1694a6d55cd2656ad/" target="_blank" rel="noopener noreferrer" data-rutube-id="131a6b61470fefd1694a6d55cd2656ad" data-video-title="Фильм для делового клуба Эталон: работа Ленара Газизуллина" aria-label="Смотреть фильм для делового клуба Эталон">
+          <img src="https://pic.rtbcdn.ru/video/2026-12-07/9f/42/9f4280aa0490c2573f9f277343413d2b.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Кадр из фильма для делового клуба Эталон">
+          <span class="case-play-label"><span aria-hidden="true">▶</span> Смотреть фильм</span><span class="case-duration">4:35</span>
+        </a>
+      </div>
+      <a class="case-source" href="https://rutube.ru/video/131a6b61470fefd1694a6d55cd2656ad/" target="_blank" rel="noopener noreferrer">Открыть на RUTUBE ↗</a>
+    </div>
+    <div class="case-copy">
+      <p class="case-kicker">ИИ-ВИДЕО · ПОЛНЫЙ ЦИКЛ · 2025</p>
+      <h2 id="etalon-title">Фильм для клуба<br><em>"Эталон".</em></h2>
+      <p>Корпоративный фильм для делового клуба предпринимателей и владельцев бизнеса. Из исходных материалов мне передали только фотографии сотрудников и руководителей.</p>
+      <p><strong>Все этапы сделал сам с помощью ИИ:</strong> идея, сценарий, изображения, видеосцены, синтез голоса, музыка, звуковое сопровождение и монтаж.</p>
+      <p class="case-era">Работа 2025 года. В новых проектах использую возможности ИИ для более естественных движений и реалистичной картинки.</p>
+    </div>
+  </article>
+  <article class="video-case" id="case-rameev" aria-labelledby="rameev-title">
     <div class="video-case-media">
       <div class="case-player" id="rameev-player">
-        <a class="case-launch" href="https://rutube.ru/video/6f7895e2b97e86309584632d3e31479c/" target="_blank" rel="noopener noreferrer" data-rutube-id="6f7895e2b97e86309584632d3e31479c" aria-label="Смотреть видео: портрет Башира Рамеева на световой стене">
+        <a class="case-launch" href="https://rutube.ru/video/6f7895e2b97e86309584632d3e31479c/" target="_blank" rel="noopener noreferrer" data-rutube-id="6f7895e2b97e86309584632d3e31479c" data-video-title="Портрет Башира Рамеева на световой стене: видео Ленара Газизуллина" aria-label="Смотреть видео: портрет Башира Рамеева на световой стене">
           <img src="https://pic.rtbcdn.ru/video/2026-03-30/6a/7c/6a7c3d3f0d8982cd8dfa32b668032386.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Превью ролика о создании портрета Башира Рамеева в IT-парке Казани">
           <span class="case-play-label"><span aria-hidden="true">▶</span> Смотреть процесс</span><span class="case-duration">9:21</span>
         </a>
@@ -63,7 +82,7 @@
     </div>
     <div class="case-copy">
       <p class="case-kicker">КАЗАНЬ · IT-ПАРК ИМ. БАШИРА РАМЕЕВА</p>
-      <h2>Портрет, собранный<br><em>светом.</em></h2>
+      <h2 id="rameev-title">Портрет, собранный<br><em>светом.</em></h2>
       <p>На стене из 13 200 световых кнопок я вручную собрал портрет Башира Рамеева.</p>
       <p><strong>Моя работа:</strong> вместе с ИИ разработал логику пикселизации и последовательность нажатий, затем перенес изображение на настоящую инсталляцию.</p>
       <p>В ролике весь процесс: от отдельных огоньков до узнаваемого лица.</p>
@@ -131,7 +150,7 @@
       if (!/^[a-f0-9]{32}$/.test(id)) return;
       const frame = document.createElement('iframe');
       frame.src = 'https://rutube.ru/play/embed/' + id + '/?autoplay=1';
-      frame.title = 'Портрет Башира Рамеева на световой стене: видео Ленара Газизуллина';
+      frame.title = link.dataset.videoTitle || 'Видео проекта Ленара Газизуллина';
       frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
