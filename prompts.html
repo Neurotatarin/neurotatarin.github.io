@@ -1,7 +1,58 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061522"><title>Библиотека промптов | Ленар Газизуллин</title><meta name="description" content="Личная библиотека промптов Ленара Газизуллина. Опыт постановки задач, тестирования и отладки инструкций для ИИ. Архив готовится к публикации."><link rel="canonical" href="https://neurotatarin.github.io/prompts.html"><link rel="stylesheet" href="./showcase.css?v=20261207"></head>
-<body class="prompt-page"><div class="prompt-shell"><header class="prompt-nav"><a href="./#prompt-library">← Вернуться к проектам</a><a href="https://t.me/lenar_ai" target="_blank" rel="noopener noreferrer">Написать Ленару ↗</a></header><main>
-<section class="prompt-hero" aria-labelledby="prompt-title"><p class="eyeline">ЛЕНАР ГАЗИЗУЛЛИН · ЛИЧНАЯ БИБЛИОТЕКА</p><h1 id="prompt-title">Промпты, за которыми<br><em>стоит практика.</em></h1><p class="prompt-lead">За время работы с ИИ я накопил большой архив инструкций. Ставил задачи, тестировал ответы, находил ошибки, уточнял формулировки и проверял результат заново.</p><span class="archive-status">Архив готовлю к публикации</span></section>
-<section class="prompt-method" aria-label="Мой подход к работе с промптами"><article><span>01</span><h2>Поставить задачу</h2><p>Определить контекст, исходные данные, ограничения и результат, который нужен человеку.</p></article><article><span>02</span><h2>Проверить в деле</h2><p>Посмотреть, как инструкция работает на разных запросах. Найти неоднозначности и места, где ИИ ошибается.</p></article><article><span>03</span><h2>Довести до результата</h2><p>Скорректировать логику и формулировки, повторить проверку и сохранить полезный опыт для следующих задач.</p></article></section>
-<section class="prompt-note"><h2>Опыт становится библиотекой.</h2><p>Ценность этого архива в работе, которая стоит за инструкциями: поиске подхода, тестировании и последовательных улучшениях.</p><p>Сейчас собираю и разбираю материалы. После этого здесь появятся промпты с описанием назначения и условиями применения. Категории и фильтры добавлю по содержимому архива.</p><a class="project-action" href="./#works">Посмотреть мои проекты <span aria-hidden="true">↗</span></a></section>
-</main><footer class="prompt-footer">Ленар Газизуллин · Разработка, ИИ и автоматизация</footer></div></body></html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061522">
+<title>Библиотека промптов | Ленар Газизуллин</title>
+<meta name="description" content="Рабочие промпты Ленара Газизуллина для ИИ. Поиск по задачам, фильтры и копирование готовых инструкций.">
+<link rel="canonical" href="https://neurotatarin.github.io/prompts.html">
+<link rel="stylesheet" href="./prompts.css?v=1214">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 011 1v17l-7-5-7 5V4a1 1 0 011-1Z"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v10q0 1 2 1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header><div class="wrap top"><a href="./#prompt-library" id="back"><span>←</span> К портфолио</a>
+<button id="saved" aria-pressed="false"><svg><use href="#save"/></svg>Избранное <b id="total">0</b></button></div></header>
+<main class="wrap">
+<section class="hero">
+<svg class="art" viewBox="0 0 440 230" aria-hidden="true">
+<defs>
+<radialGradient id="light"><stop stop-color="#ffb53c" stop-opacity=".28"/><stop offset="1" stop-color="#db872e" stop-opacity="0"/></radialGradient>
+<linearGradient id="brass" x2=".6" y2="1"><stop stop-color="#b87935"/><stop offset=".45" stop-color="#ffe5a3"/><stop offset="1" stop-color="#bc8040"/></linearGradient>
+<linearGradient id="paper" x2=".6" y2="1"><stop stop-color="#234152"/><stop offset="1" stop-color="#091926"/></linearGradient>
+<g id="plate" stroke="url(#brass)" fill="url(#paper)"><path d="M-81 -53h65l10 10h87q5 0 5 5v103q0 5-5 5H-81q-5 0-5-5V-48q0-5 5-5Z"/><path fill="none" d="M-78 -35H78V62H-78Z M-62 14H59 M-62 25H45 M-62 36H52 M-62 47H-5"/><path fill="none" stroke-width="2" d="M-62 -12h40M-62 -5h23"/></g>
+</defs>
+<ellipse cx="230" cy="130" rx="215" ry="105" fill="url(#light)"/>
+<g fill="none" stroke="#e9b164" opacity=".52" stroke-width=".8"><circle cx="230" cy="118" r="103"/><circle cx="230" cy="118" r="110" stroke-dasharray="1 6" stroke-width="4"/><ellipse cx="230" cy="118" rx="199" ry="61" transform="rotate(-13 230 118)"/><path d="M30 118h400M230 4v220" stroke-dasharray="4 6"/></g>
+<use href="#plate" transform="translate(185 125) rotate(-24)"/><use href="#plate" transform="translate(222 111) rotate(-7)"/><use href="#plate" transform="translate(259 116) rotate(10)"/>
+<g stroke="url(#brass)" fill="none" transform="translate(303 109) rotate(10)"><circle r="20"/><circle r="17"/><path d="M0 -14Q2 -2 14 0Q2 2 0 14Q-2 2 -14 0Q-2 -2 0 -14Z" fill="url(#brass)"/></g>
+<g fill="#ffce76" class="stars"><path d="M366 41l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM72 128l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="110" cy="50" r="2"/><circle cx="356" cy="184" r="2.5"/></g>
+</svg>
+<div class="kicker">Ленар Газизуллин</div><h1>Библиотека <em>промптов</em></h1>
+<p id="intro">Я собирал и дорабатывал эти инструкции на рабочих задачах. <br>Выберите промпт, скопируйте и подставьте свои данные.</p>
+</section>
+<div class="bar"><label class="input"><svg><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Поиск по названию и тексту" id="q" placeholder="Поиск по названию и тексту" autocomplete="off"></label>
+<button id="filters" aria-label="Фильтры" aria-controls="panel" aria-expanded="false"><svg><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span>Фильтры</span></button></div>
+<div id="panel" hidden>
+<label>Формат<select id="format"><option value="">Все форматы</option></select></label>
+<label>Тег<select id="tag"><option value="">Все теги</option></select></label>
+<label>Язык<select id="lang"><option value="">Все языки</option></select></label>
+<label>Справочник<select id="kb"><option value="">Любой вариант</option><option value="yes">Нужен</option><option value="no">Не нужен</option></select></label>
+<label>Инструменты<select id="tools"><option value="">Любой вариант</option><option value="yes">Нужны</option><option value="no">Не нужны</option></select></label>
+</div>
+<div class="catalog">
+<aside><div class="kicker">Разделы</div><nav id="nav" aria-label="Разделы"></nav><select id="section" aria-label="Раздел"></select></aside>
+<section class="results"><div class="line"><span role="status" id="count">Загружаю каталог…</span><button id="reset" hidden>Сбросить все</button></div>
+<div id="grid"></div><button id="more" hidden>Показать еще</button><noscript>Для поиска и копирования промптов включите JavaScript.</noscript></section>
+</div></main>
+<template id="tpl"><article>
+<div class="line"><span class="eyebrow"></span><button class="bookmark"><svg><use href="#save"/></svg></button></div>
+<h2><button class="open"></button></h2><p></p>
+<small></small><div class="actions"><button class="view">Открыть <svg aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button class="copy"><svg><use href="#copy"/></svg>Скопировать</button></div>
+</article></template>
+<dialog aria-labelledby="heading">
+<div class="shell"><div class="line dtop"><span id="sectionName" class="eyebrow"></span><button class="bookmark" id="mark"><svg><use href="#save"/></svg></button><button id="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+<div id="reader" tabindex="0"><h2 id="heading"></h2><small id="meta"></small><div id="help"></div><pre id="text"></pre><div id="related"></div></div>
+<div class="bottom"><button id="link">Ссылка</button><button class="copy" id="copyText"><svg><use href="#copy"/></svg>Скопировать промпт</button></div></div></dialog>
+<div id="toast" role="status"></div>
+<script src="./prompts.js?v=1214"></script></body></html>
