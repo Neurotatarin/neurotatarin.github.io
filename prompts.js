@@ -24,7 +24,7 @@ async function copy(str,link=false){
 async function init(){
  const offline=$('offline');
  const [data,texts]=offline?JSON.parse(offline.textContent):await Promise.all(['index','library'].map(async f=>{
-  const r=await fetch('./prompts/'+f+'.json?v=114b');if(!r.ok)throw Error('Загрузка');return r.json()
+  const r=await fetch('./prompts/'+f+'.json?v=293b');if(!r.ok)throw Error('Загрузка');return r.json()
  }));
  const {items,categories}=data, byId=new Map(items.map(x=>[x.id,x]));
  if(!items.length||items.some(x=>!texts[x.id]))throw Error('Данные');
