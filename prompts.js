@@ -24,16 +24,16 @@ async function copy(str,link=false){
 async function init(){
  const offline=$('offline');
  const [data,texts]=offline?JSON.parse(offline.textContent):await Promise.all(['index','library'].map(async f=>{
-  const r=await fetch('./prompts/'+f+'.json?v=1214');if(!r.ok)throw Error('Загрузка');return r.json()
+  const r=await fetch('./prompts/'+f+'.json?v=114b');if(!r.ok)throw Error('Загрузка');return r.json()
  }));
  const {items,categories}=data, byId=new Map(items.map(x=>[x.id,x]));
  if(!items.length||items.some(x=>!texts[x.id]))throw Error('Данные');
  const key='lenar-bookmarks-v1'+(offline?'-private':'');
  let saved=new Set(),only=false,limit=12,current=null,innerLink=false;
  try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(id=>byId.has(id)))}catch{}
- const names=items.map(x=>normalize([x.name,x.source||'',x.desc,categories[x.category],formats[x.format],...x.tags].join(' ')));
+ const names=items.map(x=>normalize([x.name,x.source||'',x.desc,...x.tools.flatMap(t=>[t.name,t.purpose]),...x.kb.map(k=>k.field),categories[x.category],formats[x.format],...x.tags].join(' ')));
  const search=items.map(x=>normalize(texts[x.id]));
- const controls=['format','tag','lang','kb','tools'];
+ const controls=['format','tag','lang','kb','tools','ready'];
  function options(id,list,dict){
   const node=$(id);for(const v of [...new Set(list)].sort((a,b)=>a.localeCompare(b,'ru')))node.add(new Option(dict?.[v]||v,v));
   node.parentElement.hidden=node.options.length<3
@@ -45,9 +45,7 @@ async function init(){
  if(offline){
   $('back').replaceWith(Object.assign(document.createElement('span'),{textContent:'Личный экземпляр'}));
   $('link').hidden=true;
-  $('intro').textContent=label(items.length)+' в личной версии. Фильтр «Вне сайта» покажет все, что осталось только в этом файле.';
-  const f=el('label','Публикация',$('panel')),s=el('select','',f);s.id='visibility';
-  s.add(new Option('Все промпты',''));s.add(new Option('Вне сайта','local'));s.add(new Option('На сайте','web'));controls.push(s.id);
+  $('intro').textContent=label(items.length)+' в 12 разделах. Поиск и копирование работают без интернета.';
  }
  function mark(btn,x){
   const yes=saved.has(x.id),action=yes?'Убрать из избранного':'Добавить в избранное';
@@ -64,7 +62,7 @@ async function init(){
  for(const [v,t] of groups){
   section.add(new Option(t,v));const b=el('button',t,nav);el('span','',b);b.onclick=()=>{section.value=v;refresh()}
  }
- function meta(x){return [formats[x.format],x.lang.toUpperCase(),x.size.toLocaleString('ru')+' зн.',x.kb.length?'Справочник':'',x.tools.length?'Инструменты':'',x.localOnly?'Вне сайта':''].filter(Boolean).join(' · ')}
+ function meta(x){return [formats[x.format],x.lang.toUpperCase(),x.size.toLocaleString('ru')+' зн.',x.kb.length?'Справочник':'',x.tools.length?'Инструменты':'',x.tools.length||x.kb.length?'':(x.featured?'Выбор автора':'')].filter(Boolean).join(' · ')}
  function render(){
   const words=normalize($('q').value).split(' ').filter(Boolean);
   const v=Object.fromEntries(controls.map(f=>[f,$(f).value]));
@@ -75,7 +73,7 @@ async function init(){
   $('total').textContent=saved.size;$('saved').setAttribute('aria-pressed',only);
   const hit=[],deep=[];
   items.forEach((x,i)=>{
-   if(only&&!saved.has(x.id)||v.format&&v.format!==x.format||v.lang&&v.lang!==x.lang||v.tag&&!x.tags.includes(v.tag)||v.visibility&&(v.visibility==='local')!==x.localOnly)return;
+   if(only&&!saved.has(x.id)||v.format&&v.format!==x.format||v.lang&&v.lang!==x.lang||v.tag&&!x.tags.includes(v.tag)||v.ready==='simple'&&(x.tools.length||x.kb.length)||v.ready==='featured'&&!x.featured)return;
    if(['kb','tools'].some(f=>v[f]&&!!x[f].length!==(v[f]==='yes')))return;
    if(words.every(w=>names[i].includes(w)))hit.push(x);
    else if(words.every(w=>names[i].includes(w)||search[i].includes(w)))deep.push(x)
@@ -98,7 +96,7 @@ async function init(){
    find('.copy').onclick=()=>copy(texts[x.id]);grid.append(a)
   }
   if(!rows.length)el('p',only&&!saved.size?'Нажмите на закладку в карточке, чтобы сохранить промпт на этом устройстве.':'Совпадений нет. Попробуйте другой запрос или сбросьте фильтры.',grid).className='empty';
-  $('more').hidden=rows.length<=limit;
+  $('more').hidden=rows.length<=limit; $('more').textContent='Показать еще '+Math.max(0,Math.min(12,rows.length-limit))+' · '+Math.min(rows.length,limit)+' из '+rows.length;
  }
  function refresh(){limit=12;render()}
  let pending;
@@ -119,7 +117,8 @@ async function init(){
   current=x;$('heading').textContent=x.name;$('sectionName').textContent=categories[x.category];
   $('meta').textContent=meta(x);$('text').textContent=texts[x.id];mark($('mark'),x);
   const help=$('help');help.replaceChildren();
-  if(x.edited)el('p','В этой версии часть исходных данных заменена нейтральными примерами или полями для подстановки.',help);
+  if(x.edited)el('p','Адаптированный шаблон. Замените примеры и поля в скобках своими данными.',help);
+  else if(/\{\{[^}]+\}\}/.test(texts[x.id]))el('p','Замените поля в двойных фигурных скобках своими данными.',help);
   if(x.kb.length||x.tools.length){
    const d=el('details','',help);el('summary','Что подключить перед запуском',d);
    for(const k of x.kb)el('p',k.field+' · '+k.instruction.replace(' Не вставляйте в каталог сайта клиентские материалы.',''),d);
